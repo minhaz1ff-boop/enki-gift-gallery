@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" id="themeMeta" content="#71385f">
+<title>Enki Gift Gallery | Gifts for Every Moment</title>
+<style>
+:root{--plum:#71385f;--rose:#f7e9f0;--ink:#28212a;--muted:#756b75;--cream:#fffaf7;--gold:#c69b55}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.topbar{background:var(--plum);color:#fff;text-align:center;padding:9px 12px;font-size:13px;letter-spacing:.3px}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #eee}
+.nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:22px}
+.brand{font-family:Georgia,serif;font-size:25px;font-weight:bold;color:var(--plum);white-space:nowrap;user-select:none;cursor:pointer}
+.brand span{display:block;font:10px Arial;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:3px}
+.search{flex:1;display:flex;background:#f7f4f6;border-radius:30px;padding:4px 14px}
+.search input{border:0;background:transparent;outline:0;width:100%;padding:9px}
+.navbtn{border:0;background:var(--plum);color:#fff;border-radius:24px;padding:11px 17px;cursor:pointer}
+.cartbtn{background:white;color:var(--plum);border:1px solid var(--plum);font-weight:bold}
+.hero{background:linear-gradient(110deg,#f8eaf1,#fff7ee);padding:58px 22px}
+.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
+.eyebrow{color:var(--plum);font-weight:bold;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+h1{font:clamp(38px,5vw,62px)/1.08 Georgia,serif;margin:15px 0;color:#392a38}
+.hero p{color:#685d68;font-size:17px;line-height:1.7;max-width:520px}
+.hero-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.primary,.secondary{display:inline-block;border-radius:28px;padding:13px 22px;font-weight:bold}
+.primary{background:var(--plum);color:#fff}.secondary{border:1px solid var(--plum);color:var(--plum)}
+.hero-art{min-height:290px;border-radius:24px;background:linear-gradient(135deg,#d9a9bf,#f5d9c8);display:flex;align-items:center;justify-content:center;font-size:110px;box-shadow:0 18px 45px #71385f20}
+.wrap{max-width:1180px;margin:auto;padding:48px 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+h2{font:32px Georgia,serif;margin:0}.sub{color:var(--muted);margin:8px 0 0}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{background:var(--cream);border:1px solid #f0e7eb;border-radius:16px;padding:22px;text-align:center;cursor:pointer;transition:.2s}
+.cat:hover{transform:translateY(-3px);border-color:#d7b1c5}.cat .emoji{font-size:32px}.cat strong{display:block;margin-top:10px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}
+.chip{border:1px solid #e5dbe1;background:white;padding:8px 15px;border-radius:22px;cursor:pointer;color:#655965}
+.chip.active,.chip:hover{background:var(--plum);color:#fff;border-color:var(--plum)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{border:1px solid #eee5ea;border-radius:16px;overflow:hidden;background:white;transition:.2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #42203812}
+.photo{height:190px;background:linear-gradient(135deg,#f8e8ef,#f9f1e8);display:flex;align-items:center;justify-content:center;font-size:65px;cursor:zoom-in;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .2s}.photo:active img{transform:scale(1.02)}
+.info{padding:15px;display:flex;flex-direction:column;flex:1}.tag{font-size:11px;color:var(--plum);font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+.info h3{font-size:16px;margin:7px 0}.desc{font-size:13px;color:var(--muted);min-height:34px;line-height:1.4;flex:1}
+.price{font-weight:bold;font-size:18px;margin:12px 0}.old{font-size:13px;color:#999;text-decoration:line-through;margin-left:7px;font-weight:normal}
+.add{width:100%;border:0;background:var(--plum);color:#fff;border-radius:9px;padding:11px;cursor:pointer;font-weight:bold}
+.add:hover,.navbtn:hover{filter:brightness(.9)}.add:disabled{opacity:.6;cursor:not-allowed}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
+.promise{background:var(--cream);display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:25px;border-radius:18px;text-align:center}
+.promise strong{display:block;margin:7px 0}.promise span{font-size:13px;color:var(--muted)}
+footer{background:#2d2330;color:#fff;padding:38px 22px}
+.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.foot p{color:#d7cbd5;line-height:1.6;font-size:14px}.foot small{color:#c7b9c5}
+.modal{display:none;position:fixed;inset:0;background:#160d18a8;z-index:30;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}.panel{background:white;width:min(520px,100%);max-height:88vh;overflow:auto;border-radius:18px;padding:22px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.close{border:0;background:#f3edf1;border-radius:50%;width:34px;height:34px;cursor:pointer;flex-shrink:0}
+.cartline{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:12px 0}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{border:1px solid #ddd;background:white;border-radius:6px;padding:3px 9px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:bold;padding:18px 0}
+.field{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:7px 0 12px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.err{color:#b42318;font-size:13px;margin:6px 0}
+.ok{color:#067647;font-size:13px;margin:6px 0}
+.admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:10px}
+.admin-thumb{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#f8e8ef;flex-shrink:0}
+.admin-btns{display:flex;gap:6px;flex-wrap:wrap}
+.smbtn{border:1px solid #ddd;background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;font-size:12px;font-weight:bold}
+.smbtn.danger{border-color:#f3c4c0;color:#b42318;background:#fff5f5}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:bold;background:#f7e9f0;color:var(--plum)}
+.lightbox{display:none;position:fixed;inset:0;z-index:60;background:rgba(12,8,13,.94);align-items:center;justify-content:center;padding:18px}
+.lightbox.show{display:flex}.lightbox img{max-width:100%;max-height:86vh;object-fit:contain;border-radius:10px;box-shadow:0 10px 40px #0008}
+.lightbox-close{position:absolute;right:18px;top:18px;border:0;border-radius:50%;width:42px;height:42px;background:#fff;color:#222;font-size:24px;cursor:pointer}
+.lightbox-caption{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;color:white;font-size:14px}
+@media(max-width:800px){.hero-inner{grid-template-columns:1fr}.hero-art{min-height:190px}.grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}.nav{gap:10px;flex-wrap:wrap}.brand{font-size:21px}.search{order:3;flex-basis:100%}}
+@media(max-width:430px){.grid{gap:10px}.photo{height:145px}.info{padding:11px}.hero{padding:42px 18px}.wrap{padding:36px 16px}.promise{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar" id="topbarText">A little joy, beautifully wrapped — find a gift for every occasion</div>
+<header><nav class="nav">
+  <a class="brand" id="brandTrigger" href="#top"><b id="storeNameHeader">Enki Gift Gallery</b><span id="taglineHeader">Gifts • Love • Memories</span></a>
+  <div class="search"><input id="search" type="search" placeholder="Search gifts, occasions, products..." aria-label="Search products"></div>
+  <button class="navbtn cartbtn" onclick="openCart()">🛍 Cart <span id="cartCount">0</span></button>
+</nav></header>
+
+<section class="hero" id="top"><div class="hero-inner">
+  <div><div class="eyebrow" id="heroEyebrow">Make every moment special</div>
+    <h1 id="heroTitle">Thoughtful gifts.<br>Beautiful memories.</h1>
+    <p id="heroDescription">Discover charming gifts for birthdays, celebrations and all the little moments worth remembering.</p>
+    <div class="hero-actions"><a class="primary" href="#shop">Explore gifts</a><a class="secondary" href="#categories">Shop by occasion</a></div>
+  </div>
+  <div class="hero-art" aria-label="Gift boxes illustration">🎁💝</div>
+</div></section>
+
+<main>
+<section class="wrap" id="categories">
+  <div class="section-head"><div><h2>Shop by category</h2><p class="sub">Find just the right kind of surprise.</p></div></div>
+  <div class="categories">
+    <div class="cat" onclick="choose('Birthday')"><div class="emoji">🎂</div><strong>Birthday Gifts</strong></div>
+    <div class="cat" onclick="choose('Personalised')"><div class="emoji">💌</div><strong>Personalised</strong></div>
+    <div class="cat" onclick="choose('Home Decor')"><div class="emoji">🏡</div><strong>Home Décor</strong></div>
+    <div class="cat" onclick="choose('Accessories')"><div class="emoji">✨</div><strong>Accessories</strong></div>
+  </div>
+</section>
+
+<section class="wrap" id="shop" style="padding-top:5px">
+  <div class="section-head"><div><h2>Popular gifts</h2><p class="sub">A few lovely picks to get you started.</p></div></div>
+  <div class="filters" id="filters">
+    <button class="chip active" data-cat="All" onclick="choose('All',this)">All gifts</button>
+    <button class="chip" data-cat="Birthday" onclick="choose('Birthday',this)">Birthday</button>
+    <button class="chip" data-cat="Personalised" onclick="choose('Personalised',this)">Personalised</button>
+    <button class="chip" data-cat="Home Decor" onclick="choose('Home Decor',this)">Home décor</button>
+    <button class="chip" data-cat="Accessories" onclick="choose('Accessories',this)">Accessories</button>
+    <button class="chip" data-cat="Gifts" onclick="choose('Gifts',this)">Gifts</button>
+  </div>
+  <div class="grid" id="products"><div class="empty">Loading gifts...</div></div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+ <div class="promise">
+  <div>🎀<strong>Made for gifting</strong><span>Thoughtful picks for special moments</span></div>
+  <div>💬<strong>Personal support</strong><span>Ask us about your order</span></div>
+  <div>📦<strong>Carefully packed</strong><span>A lovely unboxing experience</span></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="foot">
+ <div><div class="brand" style="color:#fff"><b id="storeNameFooter">Enki Gift Gallery</b><span id="taglineFooter">Gifts • Love • Memories</span></div><p id="footerDescription">Small surprises. Big smiles.<br>Thank you for visiting our gallery.</p></div>
+ <div><strong>Customer care</strong><p>For orders and enquiries:<br><a id="contactText" href="#" target="_blank" rel="noopener">Chat with us on WhatsApp</a></p></div>
+ <div><strong>Quick links</strong><p><a href="#shop">Shop gifts</a><br><a href="#categories">Categories</a></p></div>
+ <small style="width:100%">© <span id="year"></span> <span id="storeNameCopy">Enki Gift Gallery</span>. All rights reserved.</small>
+</div></footer>
+
+<div class="lightbox" id="photoViewer" onclick="if(event.target===this)closePhoto()" role="dialog" aria-modal="true" aria-label="Product photo preview">
+  <button class="lightbox-close" onclick="closePhoto()" aria-label="Close">×</button>
+  <img id="largeProductPhoto" alt="Product preview">
+  <div class="lightbox-caption" id="photoCaption"></div>
+</div>
+
+<div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()"><div class="panel">
+ <div class="panel-head"><h2 style="font-size:25px">Your cart</h2><button class="close" onclick="closeCart()">✕</button></div>
+ <div id="cartItems"></div>
+ <div class="total"><span>Total</span><span id="total">₹0</span></div>
+ <label for="customerName">Your name</label><input class="field" id="customerName" placeholder="Enter your name">
+ <label for="customerAddress">Delivery address</label><textarea class="field" id="customerAddress" rows="2" placeholder="Enter your delivery address"></textarea>
+ <p class="err" id="cartError"></p>
+ <button class="add" id="orderBtn" onclick="checkout()">Order on WhatsApp</button>
+ <p class="note">Order confirm karne par aapka order store mein save hoga aur WhatsApp par pre-filled message khul jaayega.</p>
+</div></div>
+
+<div class="modal" id="adminModal" onclick="if(event.target===this)closeAdmin()"><div class="panel" style="width:min(760px,100%)">
+ <div class="panel-head"><h2 style="font-size:25px">Store Admin</h2><button class="close" onclick="closeAdmin()">✕</button></div>
+
+ <div id="adminLoginBox" style="margin-top:14px">
+  <p class="note">Apne Firebase Admin email aur password se login karein.</p>
+  <label for="adminEmail">Admin email</label>
+  <input class="field" id="adminEmail" type="email" placeholder="admin@example.com">
+  <label for="adminPassword">Password</label>
+  <input class="field" id="adminPassword" type="password" placeholder="Enter password">
+  <p class="err" id="loginError"></p>
+  <button class="add" id="loginBtn" onclick="adminLogin()">Login to Admin Panel</button>
+ </div>
+
+ <div id="adminPanelBox" style="display:none;margin-top:10px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+    <span class="note">Logged in as: <b id="adminUserEmail"></b></span>
+    <button class="smbtn danger" onclick="adminLogout()">Logout</button>
+  </div>
+  <div class="filters" style="margin:12px 0">
+   <button class="chip active" id="adminProductsTab" onclick="showAdminTab('products')">Products</button>
+   <button class="chip" id="adminOrdersTab" onclick="showAdminTab('orders')">Orders</button>
+   <button class="chip" id="adminSettingsTab" onclick="showAdminTab('settings')">Website Settings</button>
+  </div>
+
+  <section id="adminProducts">
+   <h3 id="productFormTitle">Add / Edit Product</h3>
+   <input type="hidden" id="editProductId">
+   <label>Product name</label><input class="field" id="adminName" placeholder="e.g. Daisy Crochet Hair Clips">
+   <label>Category</label>
+   <select class="field" id="adminCategory">
+     <option>Birthday</option>
+     <option>Personalised</option>
+     <option>Home Decor</option>
+     <option>Accessories</option>
+     <option>Gifts</option>
+   </select>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+     <div><label>Price (₹)</label><input class="field" id="adminPrice" type="number" min="1" placeholder="199"></div>
+     <div><label>MRP / Old price (₹, optional)</label><input class="field" id="adminOldPrice" type="number" min="0" placeholder="249"></div>
+   </div>
+   <label>Short description</label><input class="field" id="adminDesc" placeholder="Describe the product">
+   <label>Product photo</label><input class="field" id="adminPhoto" type="file" accept="image/*">
+   <img id="photoPreview" style="display:none;width:90px;height:90px;object-fit:cover;border-radius:10px;margin-bottom:10px;border:1px solid #eee" alt="Preview">
+   <p class="note">Photo automatically compress hokar cloud database mein save hogi (Free Spark Plan friendly).</p>
+   <p id="productStatus"></p>
+   <div style="display:flex;gap:10px">
+     <button class="add" id="saveProdBtn" onclick="saveAdminProduct()">Save product</button>
+     <button class="smbtn" id="cancelEditBtn" style="display:none" onclick="resetProductForm()">Cancel</button>
+   </div>
+   <div id="adminProductList" style="margin-top:18px"></div>
+  </section>
+
+  <section id="adminOrders" style="display:none">
+   <h3>Customer orders</h3>
+   <div id="adminOrderList"><p class="note">Loading orders...</p></div>
+  </section>
+
+  <section id="adminSettings" style="display:none">
+   <h3>Website settings</h3>
+   <p class="note">Yahan se kiya gaya har change cloud mein save hoga aur sabhi customers ko live dikhega.</p>
+   <label>Store name</label><input class="field" id="settingStoreName" placeholder="Enki Gift Gallery">
+   <label>Tagline</label><input class="field" id="settingTagline" placeholder="Gifts • Love • Memories">
+   <label>Top announcement bar</label><input class="field" id="settingTopbar">
+   <label>Homepage small heading</label><input class="field" id="settingEyebrow">
+   <label>Homepage main heading (use &lt;br&gt; for a new line)</label><input class="field" id="settingHeroTitle">
+   <label>Homepage description</label><textarea class="field" id="settingHeroDescription" rows="3"></textarea>
+   <label>Footer description</label><textarea class="field" id="settingFooterDescription" rows="3"></textarea>
+   <label>WhatsApp number (India: 91 + 10 digit number)</label><input class="field" id="settingWhatsapp" type="tel" placeholder="919876543210">
+   <label>Customer care text</label><input class="field" id="settingContactText" placeholder="Chat with us on WhatsApp">
+   <label>Theme colour</label><input class="field" id="settingTheme" type="color" value="#71385f">
+   <button class="add" id="saveSettingsBtn" onclick="saveStoreSettings()">Save website settings</button>
+   <p class="note" id="settingsStatus" aria-live="polite"></p>
+  </section>
+ </div>
+</div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyC9xkJTDSQyl0auj7HPkxwof9bOGFnV3IE",
+  authDomain: "enki-gift-gallery.firebaseapp.com",
+  projectId: "enki-gift-gallery",
+  storageBucket: "enki-gift-gallery.firebasestorage.app",
+  messagingSenderId: "545664975971",
+  appId: "1:545664975971:web:f386fb63ef97dab4d6a456",
+  measurementId: "G-L9QLF4N3JF"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const defaultSettings = {
+  storeName: "Enki Gift Gallery",
+  tagline: "Gifts • Love • Memories",
+  topbar: "A little joy, beautifully wrapped — find a gift for every occasion",
+  eyebrow: "Make every moment special",
+  heroTitle: "Thoughtful gifts.<br>Beautiful memories.",
+  heroDescription: "Discover charming gifts for birthdays, celebrations and all the little moments worth remembering.",
+  footerDescription: "Small surprises. Big smiles.<br>Thank you for visiting our gallery.",
+  whatsapp: "",
+  contactText: "Chat with us on WhatsApp",
+  theme: "#71385f"
+};
+
+let storeSettings = Object.assign({}, defaultSettings);
+let products = [];
+let cart = [];
+let activeCategory = "All";
+let editingPhotoData = "";
+let unsubscribeOrders = null;
+
+try { cart = JSON.parse(localStorage.getItem("enki_cart_v2") || "[]"); } catch (e) { cart = []; }
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function esc(str) {
+  return String(str || "").replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[m]);
+}
+function safeBr(str) {
+  return esc(str).replace(/&lt;br\s*\/?&gt;/gi, "<br>");
+}
+function cleanPhone(num) {
+  return String(num || "").replace(/\D/g, "");
+}
+
+// 5-tap secret Admin trigger on store logo
+let logoTaps = 0, logoTimer = null;
+document.getElementById("brandTrigger").addEventListener("click", function(e) {
+  logoTaps++;
+  clearTimeout(logoTimer);
+  if (logoTaps >= 5) {
+    e.preventDefault();
+    logoTaps = 0;
+    openAdmin();
+  } else {
+    logoTimer = setTimeout(() => { logoTaps = 0; }, 2200);
+  }
+});
+
+// Backup: open Admin if URL ends with #admin
+if (window.location.hash === "#admin") {
+  window.addEventListener("load", openAdmin);
+}
+
+// Apply Website Settings to UI
+function applySettings(s) {
+  storeSettings = Object.assign({}, defaultSettings, s || {});
+  document.title = storeSettings.storeName + " | Gifts for Every Moment";
+  document.getElementById("storeNameHeader").textContent = storeSettings.storeName;
+  document.getElementById("storeNameFooter").textContent = storeSettings.storeName;
+  document.getElementById("storeNameCopy").textContent = storeSettings.storeName;
+  document.getElementById("taglineHeader").textContent = storeSettings.tagline;
+  document.getElementById("taglineFooter").textContent = storeSettings.tagline;
+  document.getElementById("topbarText").textContent = storeSettings.topbar;
+  document.getElementById("heroEyebrow").textContent = storeSettings.eyebrow;
+  document.getElementById("heroTitle").innerHTML = safeBr(storeSettings.heroTitle);
+  document.getElementById("heroDescription").textContent = storeSettings.heroDescription;
+  document.getElementById("footerDescription").innerHTML = safeBr(storeSettings.footerDescription);
+
+  const phone = cleanPhone(storeSettings.whatsapp);
+  const contactEl = document.getElementById("contactText");
+  contactEl.textContent = storeSettings.contactText || "Chat with us on WhatsApp";
+  contactEl.href = phone.length >= 10 ? ("https://wa.me/" + phone) : "#";
+
+  const color = storeSettings.theme || "#71385f";
+  document.documentElement.style.setProperty("--plum", color);
+  document.getElementById("themeMeta").setAttribute("content", color);
+
+  document.getElementById("settingStoreName").value = storeSettings.storeName;
+  document.getElementById("settingTagline").value = storeSettings.tagline;
+  document.getElementById("settingTopbar").value = storeSettings.topbar;
+  document.getElementById("settingEyebrow").value = storeSettings.eyebrow;
+  document.getElementById("settingHeroTitle").value = storeSettings.heroTitle;
+  document.getElementById("settingHeroDescription").value = storeSettings.heroDescription;
+  document.getElementById("settingFooterDescription").value = storeSettings.footerDescription;
+  document.getElementById("settingWhatsapp").value = storeSettings.whatsapp;
+  document.getElementById("settingContactText").value = storeSettings.contactText;
+  document.getElementById("settingTheme").value = color;
+}
+
+// Live Settings listener
+db.collection("settings").doc("store").onSnapshot(doc => {
+  if (doc.exists) applySettings(doc.data());
+  else applySettings(defaultSettings);
+}, err => {
+  console.warn("Settings load warning:", err.message);
+  applySettings(defaultSettings);
+});
+
+// Live Products listener
+db.collection("products").orderBy("createdAt", "desc").onSnapshot(snap => {
+  products = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+  renderProducts();
+  renderAdminProducts();
+}, err => {
+  document.getElementById("products").innerHTML =
+    '<div class="empty">Products load nahi ho paaye. Internet ya Firestore Rules check karein.<br><small>' + esc(err.message) + '</small></div>';
+});
+
+// Render Customer Product Grid
+function renderProducts() {
+  const q = (document.getElementById("search").value || "").trim().toLowerCase();
+  const list = products.filter(p => {
+    const matchCat = activeCategory === "All" || (p.category || "").toLowerCase() === activeCategory.toLowerCase();
+    const text = ((p.name || "") + " " + (p.category || "") + " " + (p.desc || "")).toLowerCase();
+    return matchCat && (!q || text.includes(q));
+  });
+
+  const grid = document.getElementById("products");
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty">Abhi is category mein koi product nahi hai. Admin panel se products add karein.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(p => {
+    const photoHtml = p.photo
+      ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">'
+      : '<span>🎁</span>';
+    const oldHtml = (p.old && Number(p.old) > Number(p.price))
+      ? '<span class="old">₹' + Number(p.old) + '</span>' : '';
+    return '<article class="card">' +
+      '<div class="photo" onclick="openPhoto(\'' + esc(p.id) + '\')">' + photoHtml + '</div>' +
+      '<div class="info">' +
+        '<div class="tag">' + esc(p.category || "Gifts") + '</div>' +
+        '<h3>' + esc(p.name) + '</h3>' +
+        '<div class="desc">' + esc(p.desc || "") + '</div>' +
+        '<div class="price">₹' + Number(p.price || 0) + oldHtml + '</div>' +
+        '<button class="add" onclick="addToCart(\'' + esc(p.id) + '\')">Add to cart</button>' +
+      '</div></article>';
+  }).join("");
+}
+
+document.getElementById("search").addEventListener("input", renderProducts);
+
+function choose(cat, btn) {
+  activeCategory = cat;
+  document.querySelectorAll("#filters .chip").forEach(c => {
+    const match = btn ? (c === btn) : (c.dataset.cat === cat);
+    c.classList.toggle("active", match);
+  });
+  renderProducts();
+  if (!btn) document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+}
+
+// Photo Lightbox
+function openPhoto(id) {
+  const p = products.find(x => x.id === id);
+  if (!p || !p.photo) return;
+  document.getElementById("largeProductPhoto").src = p.photo;
+  document.getElementById("photoCaption").textContent = p.name + " — ₹" + p.price;
+  document.getElementById("photoViewer").classList.add("show");
+}
+function closePhoto() {
+  document.getElementById("photoViewer").classList.remove("show");
+}
+
+// Cart Functions
+function saveCart() {
+  localStorage.setItem("enki_cart_v2", JSON.stringify(cart));
+  updateCartCount();
+}
+function updateCartCount() {
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById("cartCount").textContent = count;
+}
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const existing = cart.find(x => x.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ id: p.id, name: p.name, price: Number(p.price || 0), qty: 1 });
+  saveCart();
+  openCart();
+}
+function changeQty(id, delta) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+  saveCart();
+  renderCart();
+}
+function renderCart() {
+  const box = document.getElementById("cartItems");
+  document.getElementById("cartError").textContent = "";
+  if (!cart.length) {
+    box.innerHTML = '<p class="note">Aapka cart abhi khaali hai.</p>';
+    document.getElementById("total").textContent = "₹0";
+    return;
+  }
+  let total = 0;
+  box.innerHTML = cart.map(item => {
+    total += item.price * item.qty;
+    return '<div class="cartline">' +
+      '<div><strong>' + esc(item.name) + '</strong><div class="note">₹' + item.price + ' × ' + item.qty + '</div></div>' +
+      '<div class="qty">' +
+        '<button onclick="changeQty(\'' + esc(item.id) + '\',-1)">−</button>' +
+        '<span>' + item.qty + '</span>' +
+        '<button onclick="changeQty(\'' + esc(item.id) + '\',1)">+</button>' +
+      '</div></div>';
+  }).join("");
+  document.getElementById("total").textContent = "₹" + total;
+}
+function openCart() {
+  renderCart();
+  document.getElementById("cartModal").classList.add("show");
+}
+function closeCart() {
+  document.getElementById("cartModal").classList.remove("show");
+}
+
+// Checkout: Save order to Firestore + Open WhatsApp
+async function checkout() {
+  const errEl = document.getElementById("cartError");
+  errEl.textContent = "";
+  if (!cart.length) { errEl.textContent = "Pehle koi product cart mein add karein."; return; }
+
+  const name = document.getElementById("customerName").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+  if (!name || !address) { errEl.textContent = "Kripya apna naam aur delivery address daalein."; return; }
+
+  const waNum = cleanPhone(storeSettings.whatsapp);
+  if (waNum.length < 10) {
+    errEl.textContent = "Store ka WhatsApp number abhi set nahi hai. Admin → Website Settings mein number add karein.";
+    return;
+  }
+
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  if (total <= 0) { errEl.textContent = "Invalid order total."; return; }
+
+  const btn = document.getElementById("orderBtn");
+  btn.disabled = true;
+  btn.textContent = "Saving order...";
+
+  let orderCode = "";
+  try {
+    const ref = await db.collection("orders").add({
+      customerName: name,
+      customerAddress: address,
+      items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
+      total: total,
+      status: "Pending",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    orderCode = ref.id.slice(0, 6).toUpperCase();
+  } catch (err) {
+    console.warn("Order DB save warning:", err.message);
+  }
+
+  const lines = [
+    "Hello " + storeSettings.storeName + "! Mujhe yeh order place karna hai:",
+    orderCode ? ("Order ID: #" + orderCode) : "",
+    "",
+    ...cart.map((i, idx) => (idx + 1) + ". " + i.name + " (Qty: " + i.qty + ") — ₹" + (i.price * i.qty)),
+    "",
+    "Total: ₹" + total,
+    "Name: " + name,
+    "Address: " + address
+  ].filter(Boolean).join("\n");
+
+  cart = [];
+  saveCart();
+  btn.disabled = false;
+  btn.textContent = "Order on WhatsApp";
+  closeCart();
+
+  window.location.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent(lines);
+}
+
+// Admin Auth & Modal
+function openAdmin() {
+  document.getElementById("adminModal").classList.add("show");
+}
+function closeAdmin() {
+  document.getElementById("adminModal").classList.remove("show");
+}
+
+auth.onAuthStateChanged(user => {
+  const loginBox = document.getElementById("adminLoginBox");
+  const panelBox = document.getElementById("adminPanelBox");
+  if (user) {
+    loginBox.style.display = "none";
+    panelBox.style.display = "block";
+    document.getElementById("adminUserEmail").textContent = user.email || "";
+    startOrdersListener();
+    renderAdminProducts();
+  } else {
+    loginBox.style.display = "block";
+    panelBox.style.display = "none";
+    if (unsubscribeOrders) { unsubscribeOrders(); unsubscribeOrders = null; }
+  }
+});
+
+async function adminLogin() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const pass = document.getElementById("adminPassword").value;
+  const errEl = document.getElementById("loginError");
+  const btn = document.getElementById("loginBtn");
+  errEl.textContent = "";
+  if (!email || !pass) { errEl.textContent = "Email aur password dono daalein."; return; }
+  btn.disabled = true;
+  btn.textContent = "Logging in...";
+  try {
+    await auth.signInWithEmailAndPassword(email, pass);
+    document.getElementById("adminPassword").value = "";
+  } catch (e) {
+    errEl.textContent = "Login fail hua: " + e.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Login to Admin Panel";
+  }
+}
+
+async function adminLogout() {
+  await auth.signOut();
+}
+
+function showAdminTab(tab) {
+  ["products", "orders", "settings"].forEach(t => {
+    document.getElementById("admin" + t.charAt(0).toUpperCase() + t.slice(1)).style.display = (t === tab) ? "block" : "none";
+    document.getElementById("admin" + t.charAt(0).toUpperCase() + t.slice(1) + "Tab").classList.toggle("active", t === tab);
+  });
+}
+
+// Image auto-compression for Free Spark Plan (saves directly in Firestore)
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Image read nahi ho paayi."));
+    reader.onload = e => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Valid photo file select karein."));
+      img.onload = () => {
+        const maxSide = 700;
+        let w = img.width, h = img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+          else { w = Math.round(w * maxSide / h); h = maxSide; }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        let dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+        if (dataUrl.length > 650000) {
+          dataUrl = canvas.toDataURL("image/jpeg", 0.5);
+        }
+        resolve(dataUrl);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById("adminPhoto").addEventListener("change", async function() {
+  const file = this.files[0];
+  if (!file) return;
+  try {
+    editingPhotoData = await compressImage(file);
+    const prev = document.getElementById("photoPreview");
+    prev.src = editingPhotoData;
+    prev.style.display = "block";
+  } catch (e) {
+    document.getElementById("productStatus").className = "err";
+    document.getElementById("productStatus").textContent = e.message;
+  }
+});
+
+async function saveAdminProduct() {
+  const statusEl = document.getElementById("productStatus");
+  const btn = document.getElementById("saveProdBtn");
+  statusEl.textContent = "";
+
+  const id = document.getElementById("editProductId").value;
+  const name = document.getElementById("adminName").value.trim();
+  const category = document.getElementById("adminCategory").value;
+  const price = Number(document.getElementById("adminPrice").value);
+  const oldPrice = Number(document.getElementById("adminOldPrice").value || 0);
+  const desc = document.getElementById("adminDesc").value.trim();
+
+  if (!name || !price || price <= 0) {
+    statusEl.className = "err";
+    statusEl.textContent = "Product ka naam aur sahi price daalein.";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Saving...";
+  try {
+    const fileInput = document.getElementById("adminPhoto");
+    let photo = editingPhotoData;
+    if (fileInput.files[0]) photo = await compressImage(fileInput.files[0]);
+
+    const payload = {
+      name,
+      category,
+      price,
+      old: oldPrice > price ? oldPrice : 0,
+      desc,
+      photo: photo || "",
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    if (id) {
+      await db.collection("products").doc(id).update(payload);
+      statusEl.className = "ok";
+      statusEl.textContent = "Product update ho gaya!";
+    } else {
+      payload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+      await db.collection("products").add(payload);
+      statusEl.className = "ok";
+      statusEl.textContent = "Naya product save ho gaya!";
+    }
+    resetProductForm(true);
+  } catch (e) {
+    statusEl.className = "err";
+    statusEl.textContent = "Error: " + e.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Save product";
+  }
+}
+
+function editProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("editProductId").value = p.id;
+  document.getElementById("adminName").value = p.name || "";
+  document.getElementById("adminCategory").value = p.category || "Birthday";
+  document.getElementById("adminPrice").value = p.price || "";
+  document.getElementById("adminOldPrice").value = p.old || "";
+  document.getElementById("adminDesc").value = p.desc || "";
+  document.getElementById("adminPhoto").value = "";
+  editingPhotoData = p.photo || "";
+  const prev = document.getElementById("photoPreview");
+  if (editingPhotoData) { prev.src = editingPhotoData; prev.style.display = "block"; }
+  else { prev.style.display = "none"; }
+  document.getElementById("productFormTitle").textContent = "Edit Product";
+  document.getElementById("cancelEditBtn").style.display = "inline-block";
+  document.getElementById("adminProducts").scrollIntoView({ behavior: "smooth" });
+}
+
+function resetProductForm(keepMsg) {
+  document.getElementById("editProductId").value = "";
+  document.getElementById("adminName").value = "";
+  document.getElementById("adminPrice").value = "";
+  document.getElementById("adminOldPrice").value = "";
+  document.getElementById("adminDesc").value = "";
+  document.getElementById("adminPhoto").value = "";
+  document.getElementById("photoPreview").style.display = "none";
+  document.getElementById("productFormTitle").textContent = "Add / Edit Product";
+  document.getElementById("cancelEditBtn").style.display = "none";
+  editingPhotoData = "";
+  if (!keepMsg) document.getElementById("productStatus").textContent = "";
+}
+
+async function deleteProduct(id) {
+  if (!confirm("Kya aap sach mein yeh product delete karna chahte hain?")) return;
+  try {
+    await db.collection("products").doc(id).delete();
+  } catch (e) {
+    alert("Delete fail hua: " + e.message);
+  }
+}
+
+function renderAdminProducts() {
+  const box = document.getElementById("adminProductList");
+  if (!products.length) {
+    box.innerHTML = '<p class="note">Abhi koi product added nahi hai. Upar form se pehla product add karein.</p>';
+    return;
+  }
+  box.innerHTML = products.map(p => {
+    const thumb = p.photo
+      ? '<img class="admin-thumb" src="' + esc(p.photo) + '" alt="">'
+      : '<div class="admin-thumb" style="display:flex;align-items:center;justify-content:center;font-size:24px">🎁</div>';
+    return '<div class="admin-row">' +
+      '<div style="display:flex;align-items:center;gap:10px">' + thumb +
+        '<div><strong>' + esc(p.name) + '</strong><div class="note">' + esc(p.category) + ' • ₹' + Number(p.price || 0) + '</div></div>' +
+      '</div>' +
+      '<div class="admin-btns">' +
+        '<button class="smbtn" onclick="editProduct(\'' + esc(p.id) + '\')">Edit</button>' +
+        '<button class="smbtn danger" onclick="deleteProduct(\'' + esc(p.id) + '\')">Delete</button>' +
+      '</div></div>';
+  }).join("");
+}
+
+// Live Orders Listener (Admin only)
+function startOrdersListener() {
+  if (unsubscribeOrders) unsubscribeOrders();
+  unsubscribeOrders = db.collection("orders").orderBy("createdAt", "desc").onSnapshot(snap => {
+    const box = document.getElementById("adminOrderList");
+    if (snap.empty) {
+      box.innerHTML = '<p class="note">Abhi koi customer order nahi aaya hai.</p>';
+      return;
+    }
+    box.innerHTML = snap.docs.map(d => {
+      const o = d.data();
+      const dt = o.createdAt && o.createdAt.toDate ? o.createdAt.toDate().toLocaleString("en-IN") : "Just now";
+      const itemsHtml = (o.items || []).map(i => esc(i.name) + " × " + i.qty + " (₹" + (i.price * i.qty) + ")").join("<br>");
+      return '<div class="admin-row" style="flex-direction:column;align-items:stretch">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+          '<strong>#' + esc(d.id.slice(0, 6).toUpperCase()) + ' — ' + esc(o.customerName) + '</strong>' +
+          '<span class="badge">' + esc(o.status || "Pending") + '</span>' +
+        '</div>' +
+        '<div class="note" style="margin:4px 0">' + esc(dt) + ' • Address: ' + esc(o.customerAddress) + '</div>' +
+        '<div style="font-size:13px;margin:6px 0">' + itemsHtml + '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+          '<strong>Total: ₹' + Number(o.total || 0) + '</strong>' +
+          '<div class="admin-btns">' +
+            '<button class="smbtn" onclick="updateOrderStatus(\'' + esc(d.id) + '\',\'Confirmed\')">Confirm</button>' +
+            '<button class="smbtn" onclick="updateOrderStatus(\'' + esc(d.id) + '\',\'Delivered\')">Delivered</button>' +
+            '<button class="smbtn danger" onclick="deleteOrder(\'' + esc(d.id) + '\')">Delete</button>' +
+          '</div>' +
+        '</div></div>';
+    }).join("");
+  }, err => {
+    document.getElementById("adminOrderList").innerHTML = '<p class="err">Orders load error: ' + esc(err.message) + '</p>';
+  });
+}
+
+async function updateOrderStatus(id, status) {
+  await db.collection("orders").doc(id).update({ status });
+}
+async function deleteOrder(id) {
+  if (!confirm("Is order ko delete karein?")) return;
+  await db.collection("orders").doc(id).delete();
+}
+
+// Save Website Settings to Cloud Firestore
+async function saveStoreSettings() {
+  const statusEl = document.getElementById("settingsStatus");
+  const btn = document.getElementById("saveSettingsBtn");
+  btn.disabled = true;
+  statusEl.textContent = "Saving...";
+  try {
+    await db.collection("settings").doc("store").set({
+      storeName: document.getElementById("settingStoreName").value.trim() || defaultSettings.storeName,
+      tagline: document.getElementById("settingTagline").value.trim(),
+      topbar: document.getElementById("settingTopbar").value.trim(),
+      eyebrow: document.getElementById("settingEyebrow").value.trim(),
+      heroTitle: document.getElementById("settingHeroTitle").value.trim(),
+      heroDescription: document.getElementById("settingHeroDescription").value.trim(),
+      footerDescription: document.getElementById("settingFooterDescription").value.trim(),
+      whatsapp: cleanPhone(document.getElementById("settingWhatsapp").value),
+      contactText: document.getElementById("settingContactText").value.trim(),
+      theme: document.getElementById("settingTheme").value || "#71385f",
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+    statusEl.className = "ok";
+    statusEl.textContent = "Settings cloud mein save ho gayi hain!";
+  } catch (e) {
+    statusEl.className = "err";
+    statusEl.textContent = "Save error: " + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+updateCartCount();
+</script>
+</body>
+</html>
