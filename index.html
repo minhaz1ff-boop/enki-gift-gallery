@@ -11,21 +11,23 @@
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
 .topbar{background:var(--plum);color:#fff;text-align:center;padding:9px 12px;font-size:13px;letter-spacing:.3px}
 header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #eee}
-.nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:22px}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:14px}
 .brand{font-family:Georgia,serif;font-size:25px;font-weight:bold;color:var(--plum);white-space:nowrap;user-select:none;cursor:pointer}
 .brand span{display:block;font:10px Arial;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:3px}
 .search{flex:1;display:flex;background:#f7f4f6;border-radius:30px;padding:4px 14px}
 .search input{border:0;background:transparent;outline:0;width:100%;padding:9px}
-.navbtn{border:0;background:var(--plum);color:#fff;border-radius:24px;padding:11px 17px;cursor:pointer}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.navbtn{border:0;background:var(--plum);color:#fff;border-radius:24px;padding:10px 15px;cursor:pointer;font-size:14px;white-space:nowrap}
 .cartbtn{background:white;color:var(--plum);border:1px solid var(--plum);font-weight:bold}
+.trackbtn{background:var(--rose);color:var(--plum);border:1px solid #e7cddb;font-weight:bold}
 .hero{background:linear-gradient(110deg,#f8eaf1,#fff7ee);padding:58px 22px}
 .hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
 .eyebrow{color:var(--plum);font-weight:bold;letter-spacing:2px;text-transform:uppercase;font-size:12px}
 h1{font:clamp(38px,5vw,62px)/1.08 Georgia,serif;margin:15px 0;color:#392a38}
 .hero p{color:#685d68;font-size:17px;line-height:1.7;max-width:520px}
 .hero-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
-.primary,.secondary{display:inline-block;border-radius:28px;padding:13px 22px;font-weight:bold}
-.primary{background:var(--plum);color:#fff}.secondary{border:1px solid var(--plum);color:var(--plum)}
+.primary,.secondary{display:inline-block;border-radius:28px;padding:13px 22px;font-weight:bold;cursor:pointer}
+.primary{background:var(--plum);color:#fff}.secondary{border:1px solid var(--plum);color:var(--plum);background:transparent}
 .hero-art{min-height:290px;border-radius:24px;background:linear-gradient(135deg,#d9a9bf,#f5d9c8);display:flex;align-items:center;justify-content:center;font-size:110px;box-shadow:0 18px 45px #71385f20}
 .wrap{max-width:1180px;margin:auto;padding:48px 22px}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
@@ -45,7 +47,8 @@ h2{font:32px Georgia,serif;margin:0}.sub{color:var(--muted);margin:8px 0 0}
 .info h3{font-size:16px;margin:7px 0}.desc{font-size:13px;color:var(--muted);min-height:34px;line-height:1.4;flex:1}
 .price{font-weight:bold;font-size:18px;margin:12px 0}.old{font-size:13px;color:#999;text-decoration:line-through;margin-left:7px;font-weight:normal}
 .add{width:100%;border:0;background:var(--plum);color:#fff;border-radius:9px;padding:11px;cursor:pointer;font-weight:bold}
-.add:hover,.navbtn:hover{filter:brightness(.9)}.add:disabled{opacity:.6;cursor:not-allowed}
+.add:hover,.navbtn:hover{filter:brightness(.93)}.add:disabled{opacity:.6;cursor:not-allowed}
+.wa-big{width:100%;display:block;text-align:center;border:0;background:#1f9d55;color:#fff;border-radius:10px;padding:12px;font-weight:bold;cursor:pointer;margin:10px 0}
 .empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
 .promise{background:var(--cream);display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:25px;border-radius:18px;text-align:center}
 .promise strong{display:block;margin:7px 0}.promise span{font-size:13px;color:var(--muted)}
@@ -53,28 +56,59 @@ footer{background:#2d2330;color:#fff;padding:38px 22px}
 .foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
 .foot p{color:#d7cbd5;line-height:1.6;font-size:14px}.foot small{color:#c7b9c5}
 .modal{display:none;position:fixed;inset:0;background:#160d18a8;z-index:30;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}.panel{background:white;width:min(520px,100%);max-height:88vh;overflow:auto;border-radius:18px;padding:22px}
+.modal.show{display:flex}.panel{background:white;width:min(540px,100%);max-height:90vh;overflow:auto;border-radius:18px;padding:22px}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.close{border:0;background:#f3edf1;border-radius:50%;width:34px;height:34px;cursor:pointer;flex-shrink:0}
 .cartline{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:12px 0}
 .qty{display:flex;align-items:center;gap:6px}
 .qty button{border:1px solid #ddd;background:white;border-radius:6px;padding:3px 9px;cursor:pointer}
-.total{display:flex;justify-content:space-between;font-size:19px;font-weight:bold;padding:18px 0}
-.field{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:7px 0 12px}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:bold;padding:16px 0}
+.field{width:100%;padding:11px 12px;border:1px solid #ddd;border-radius:9px;margin:5px 0 11px;background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-section{font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:var(--plum);margin:8px 0 6px;padding-top:8px;border-top:1px solid #f0e7eb}
+label{font-size:13px;font-weight:bold;color:#3d333d}
+.req{color:#b42318}
 .note{font-size:12px;color:var(--muted);line-height:1.5}
-.err{color:#b42318;font-size:13px;margin:6px 0}
+.err{color:#b42318;font-size:13px;margin:6px 0;font-weight:bold}
 .ok{color:#067647;font-size:13px;margin:6px 0}
-.admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:10px}
+.admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:12px}
 .admin-thumb{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#f8e8ef;flex-shrink:0}
 .admin-btns{display:flex;gap:6px;flex-wrap:wrap}
-.smbtn{border:1px solid #ddd;background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;font-size:12px;font-weight:bold}
+.smbtn{border:1px solid #ddd;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12px;font-weight:bold;display:inline-flex;align-items:center;gap:4px}
+.smbtn.active-status{background:var(--plum);color:#fff;border-color:var(--plum)}
 .smbtn.danger{border-color:#f3c4c0;color:#b42318;background:#fff5f5}
-.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:bold;background:#f7e9f0;color:var(--plum)}
+.smbtn.wa{border-color:#b7e4c7;color:#1b6b3a;background:#f2fbf5}
+.smbtn.call{border-color:#d0d9f5;color:#1d4ed8;background:#f4f7ff}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold;background:#f7e9f0;color:var(--plum)}
+.badge.delivered{background:#e7f8ee;color:#067647}
+.badge.shipped{background:#e8f2ff;color:#1d4ed8}
+.badge.cancelled{background:#feeceb;color:#b42318}
+.order-detail-box{background:#faf8f9;border:1px solid #f0e7eb;border-radius:10px;padding:10px;margin:8px 0;font-size:13px;line-height:1.55}
+.track-search{display:flex;gap:8px;margin:12px 0}
+.track-search input{margin:0;flex:1;text-transform:uppercase}
+.track-search button{width:auto;padding:10px 18px}
+.track-banner{background:#eefaf2;border:1px solid #b7e4c7;border-radius:12px;padding:12px;margin:10px 0}
+.track-banner.cancel{background:#fff3f2;border-color:#f5c2be;color:#912018}
+.track-card{border:1px solid #eee5ea;border-radius:14px;padding:14px;margin-top:12px;background:#fff}
+.steps{margin:16px 0 8px;padding-left:6px}
+.step{display:flex;gap:12px;position:relative;padding-bottom:18px}
+.step:last-child{padding-bottom:0}
+.step:not(:last-child)::before{content:"";position:absolute;left:12px;top:26px;bottom:0;width:2px;background:#e5dbe1}
+.step.done:not(:last-child)::before{background:var(--plum)}
+.step-dot{width:26px;height:26px;border-radius:50%;border:2px solid #d9ccd4;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;color:#998d96;flex-shrink:0;z-index:1}
+.step.done .step-dot{background:var(--plum);border-color:var(--plum);color:#fff}
+.step.current .step-dot{background:#fff;border:3px solid var(--plum);color:var(--plum);box-shadow:0 0 0 4px #71385f22}
+.step-body strong{display:block;font-size:14px;color:#28212a}
+.step-body span{font-size:12px;color:var(--muted)}
+.recent-order{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #eee5ea;border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;background:var(--cream)}
+.recent-order:hover{border-color:var(--plum)}
+.note-row{display:flex;gap:6px;margin-top:8px}
+.note-row input{margin:0;padding:8px 10px;font-size:12px}
 .lightbox{display:none;position:fixed;inset:0;z-index:60;background:rgba(12,8,13,.94);align-items:center;justify-content:center;padding:18px}
 .lightbox.show{display:flex}.lightbox img{max-width:100%;max-height:86vh;object-fit:contain;border-radius:10px;box-shadow:0 10px 40px #0008}
 .lightbox-close{position:absolute;right:18px;top:18px;border:0;border-radius:50%;width:42px;height:42px;background:#fff;color:#222;font-size:24px;cursor:pointer}
 .lightbox-caption{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;color:white;font-size:14px}
-@media(max-width:800px){.hero-inner{grid-template-columns:1fr}.hero-art{min-height:190px}.grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}.nav{gap:10px;flex-wrap:wrap}.brand{font-size:21px}.search{order:3;flex-basis:100%}}
-@media(max-width:430px){.grid{gap:10px}.photo{height:145px}.info{padding:11px}.hero{padding:42px 18px}.wrap{padding:36px 16px}.promise{grid-template-columns:1fr}}
+@media(max-width:800px){.hero-inner{grid-template-columns:1fr}.hero-art{min-height:190px}.grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}.nav{gap:10px;flex-wrap:wrap}.brand{font-size:20px}.search{order:3;flex-basis:100%}.nav-actions{margin-left:auto}}
+@media(max-width:430px){.grid{gap:10px}.photo{height:145px}.info{padding:11px}.hero{padding:42px 18px}.wrap{padding:36px 16px}.promise{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.navbtn{padding:8px 11px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -82,14 +116,20 @@ footer{background:#2d2330;color:#fff;padding:38px 22px}
 <header><nav class="nav">
   <a class="brand" id="brandTrigger" href="#top"><b id="storeNameHeader">Enki Gift Gallery</b><span id="taglineHeader">Gifts • Love • Memories</span></a>
   <div class="search"><input id="search" type="search" placeholder="Search gifts, occasions, products..." aria-label="Search products"></div>
-  <button class="navbtn cartbtn" onclick="openCart()">🛍 Cart <span id="cartCount">0</span></button>
+  <div class="nav-actions">
+    <button class="navbtn trackbtn" onclick="openTrackModal()">📦 Track</button>
+    <button class="navbtn cartbtn" onclick="openCart()">🛍 Cart <span id="cartCount">0</span></button>
+  </div>
 </nav></header>
 
 <section class="hero" id="top"><div class="hero-inner">
   <div><div class="eyebrow" id="heroEyebrow">Make every moment special</div>
     <h1 id="heroTitle">Thoughtful gifts.<br>Beautiful memories.</h1>
     <p id="heroDescription">Discover charming gifts for birthdays, celebrations and all the little moments worth remembering.</p>
-    <div class="hero-actions"><a class="primary" href="#shop">Explore gifts</a><a class="secondary" href="#categories">Shop by occasion</a></div>
+    <div class="hero-actions">
+      <a class="primary" href="#shop">Explore gifts</a>
+      <button class="secondary" onclick="openTrackModal()">📦 Track your order</button>
+    </div>
   </div>
   <div class="hero-art" aria-label="Gift boxes illustration">🎁💝</div>
 </div></section>
@@ -121,8 +161,8 @@ footer{background:#2d2330;color:#fff;padding:38px 22px}
 <section class="wrap" style="padding-top:0">
  <div class="promise">
   <div>🎀<strong>Made for gifting</strong><span>Thoughtful picks for special moments</span></div>
-  <div>💬<strong>Personal support</strong><span>Ask us about your order</span></div>
-  <div>📦<strong>Carefully packed</strong><span>A lovely unboxing experience</span></div>
+  <div>📦<strong>Live order tracking</strong><span>Track every step from packed to delivered</span></div>
+  <div>💬<strong>Personal support</strong><span>Ask us anytime on WhatsApp</span></div>
  </div>
 </section>
 </main>
@@ -130,7 +170,7 @@ footer{background:#2d2330;color:#fff;padding:38px 22px}
 <footer><div class="foot">
  <div><div class="brand" style="color:#fff"><b id="storeNameFooter">Enki Gift Gallery</b><span id="taglineFooter">Gifts • Love • Memories</span></div><p id="footerDescription">Small surprises. Big smiles.<br>Thank you for visiting our gallery.</p></div>
  <div><strong>Customer care</strong><p>For orders and enquiries:<br><a id="contactText" href="#" target="_blank" rel="noopener">Chat with us on WhatsApp</a></p></div>
- <div><strong>Quick links</strong><p><a href="#shop">Shop gifts</a><br><a href="#categories">Categories</a></p></div>
+ <div><strong>Quick links</strong><p><a href="#shop">Shop gifts</a><br><a href="#categories">Categories</a><br><a href="#track" onclick="event.preventDefault();openTrackModal()">Track Order</a></p></div>
  <small style="width:100%">© <span id="year"></span> <span id="storeNameCopy">Enki Gift Gallery</span>. All rights reserved.</small>
 </div></footer>
 
@@ -140,18 +180,112 @@ footer{background:#2d2330;color:#fff;padding:38px 22px}
   <div class="lightbox-caption" id="photoCaption"></div>
 </div>
 
+<!-- Detailed Checkout Modal -->
 <div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()"><div class="panel">
  <div class="panel-head"><h2 style="font-size:25px">Your cart</h2><button class="close" onclick="closeCart()">✕</button></div>
  <div id="cartItems"></div>
  <div class="total"><span>Total</span><span id="total">₹0</span></div>
- <label for="customerName">Your name</label><input class="field" id="customerName" placeholder="Enter your name">
- <label for="customerAddress">Delivery address</label><textarea class="field" id="customerAddress" rows="2" placeholder="Enter your delivery address"></textarea>
+
+ <div class="form-section">Customer Contact Details</div>
+ <label for="customerName">Full name <span class="req">*</span></label>
+ <input class="field" id="customerName" placeholder="e.g. Riya Sharma" autocomplete="name">
+
+ <div class="row2">
+  <div>
+   <label for="customerPhone">Phone / WhatsApp no. <span class="req">*</span></label>
+   <input class="field" id="customerPhone" type="tel" maxlength="13" placeholder="10-digit mobile number" autocomplete="tel">
+  </div>
+  <div>
+   <label for="customerAltPhone">Alternate phone (optional)</label>
+   <input class="field" id="customerAltPhone" type="tel" maxlength="13" placeholder="Backup phone number">
+  </div>
+ </div>
+
+ <div class="form-section">Full Delivery Address</div>
+ <label for="addrHouse">House / Flat No., Building, Street, Area <span class="req">*</span></label>
+ <textarea class="field" id="addrHouse" rows="2" placeholder="e.g. House No. 14, Near Station Road, Ganeshguri"></textarea>
+
+ <label for="addrLandmark">Landmark (Nearby shop, school, mandir, etc.)</label>
+ <input class="field" id="addrLandmark" placeholder="e.g. Opposite City Hospital">
+
+ <div class="row2">
+  <div>
+   <label for="addrCity">City / Town / Village <span class="req">*</span></label>
+   <input class="field" id="addrCity" placeholder="e.g. Guwahati" autocomplete="address-level2">
+  </div>
+  <div>
+   <label for="addrPincode">PIN Code <span class="req">*</span></label>
+   <input class="field" id="addrPincode" type="tel" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" autocomplete="postal-code">
+  </div>
+ </div>
+
+ <label for="addrState">State / UT <span class="req">*</span></label>
+ <select class="field" id="addrState">
+  <option value="">-- Select State --</option>
+  <option>Andhra Pradesh</option>
+  <option>Arunachal Pradesh</option>
+  <option>Assam</option>
+  <option>Bihar</option>
+  <option>Chhattisgarh</option>
+  <option>Goa</option>
+  <option>Gujarat</option>
+  <option>Haryana</option>
+  <option>Himachal Pradesh</option>
+  <option>Jharkhand</option>
+  <option>Karnataka</option>
+  <option>Kerala</option>
+  <option>Madhya Pradesh</option>
+  <option>Maharashtra</option>
+  <option>Manipur</option>
+  <option>Meghalaya</option>
+  <option>Mizoram</option>
+  <option>Nagaland</option>
+  <option>Odisha</option>
+  <option>Punjab</option>
+  <option>Rajasthan</option>
+  <option>Sikkim</option>
+  <option>Tamil Nadu</option>
+  <option>Telangana</option>
+  <option>Tripura</option>
+  <option>Uttar Pradesh</option>
+  <option>Uttarakhand</option>
+  <option>West Bengal</option>
+  <option>Andaman and Nicobar Islands</option>
+  <option>Chandigarh</option>
+  <option>Dadra and Nagar Haveli and Daman and Diu</option>
+  <option>Delhi</option>
+  <option>Jammu and Kashmir</option>
+  <option>Ladakh</option>
+  <option>Lakshadweep</option>
+  <option>Puducherry</option>
+ </select>
+
+ <label for="orderNote">Gift message / Delivery note (optional)</label>
+ <input class="field" id="orderNote" placeholder="e.g. Please gift wrap / Call before delivery">
+
  <p class="err" id="cartError"></p>
- <button class="add" id="orderBtn" onclick="checkout()">Order on WhatsApp</button>
- <p class="note">Order confirm karne par aapka order store mein save hoga aur WhatsApp par pre-filled message khul jaayega.</p>
+ <button class="add" id="orderBtn" onclick="checkout()">Place Order &amp; Track</button>
+ <p class="note">Order place hote hi aapko live Tracking ID milegi aur WhatsApp par confirm karne ka option dikhega.</p>
 </div></div>
 
-<div class="modal" id="adminModal" onclick="if(event.target===this)closeAdmin()"><div class="panel" style="width:min(760px,100%)">
+<!-- Customer Live Order Tracking Modal -->
+<div class="modal" id="trackModal" onclick="if(event.target===this)closeTrackModal()"><div class="panel">
+ <div class="panel-head"><h2 style="font-size:24px">📦 Track Your Order</h2><button class="close" onclick="closeTrackModal()">✕</button></div>
+
+ <div id="justPlacedBanner" style="display:none"></div>
+
+ <div class="track-search">
+  <input class="field" id="trackInput" placeholder="Enter Order ID (e.g. ENKI-123456)">
+  <button class="add" onclick="trackOrderByInput()">Track</button>
+ </div>
+
+ <div id="trackResult"></div>
+
+ <div id="recentOrdersSection" style="margin-top:16px"></div>
+</div></div>
+
+<!-- Admin Modal -->
+<div class="modal" id="adminModal" onclick="if(event.target===this)closeAdmin()"><div class="panel" style="width:min(780px,100%)">
  <div class="panel-head"><h2 style="font-size:25px">Store Admin</h2><button class="close" onclick="closeAdmin()">✕</button></div>
 
  <div id="adminLoginBox" style="margin-top:14px">
@@ -171,7 +305,7 @@ footer{background:#2d2330;color:#fff;padding:38px 22px}
   </div>
   <div class="filters" style="margin:12px 0">
    <button class="chip active" id="adminProductsTab" onclick="showAdminTab('products')">Products</button>
-   <button class="chip" id="adminOrdersTab" onclick="showAdminTab('orders')">Orders</button>
+   <button class="chip" id="adminOrdersTab" onclick="showAdminTab('orders')">Orders &amp; Tracking</button>
    <button class="chip" id="adminSettingsTab" onclick="showAdminTab('settings')">Website Settings</button>
   </div>
 
@@ -187,7 +321,7 @@ footer{background:#2d2330;color:#fff;padding:38px 22px}
      <option>Accessories</option>
      <option>Gifts</option>
    </select>
-   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+   <div class="row2">
      <div><label>Price (₹)</label><input class="field" id="adminPrice" type="number" min="1" placeholder="199"></div>
      <div><label>MRP / Old price (₹, optional)</label><input class="field" id="adminOldPrice" type="number" min="0" placeholder="249"></div>
    </div>
@@ -204,7 +338,8 @@ footer{background:#2d2330;color:#fff;padding:38px 22px}
   </section>
 
   <section id="adminOrders" style="display:none">
-   <h3>Customer orders</h3>
+   <h3>Customer Orders &amp; Live Tracking Control</h3>
+   <p class="note" style="margin-bottom:12px">Kisi bhi status button (Confirmed, Packed, Shipped, Delivered) par click karte hi customer ke phone par live status update ho jaayega.</p>
    <div id="adminOrderList"><p class="note">Loading orders...</p></div>
   </section>
 
@@ -246,6 +381,15 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
+const TRACK_STAGES = [
+  { key: "Order Placed", label: "Order Placed", sub: "Aapka order receive ho gaya hai" },
+  { key: "Confirmed", label: "Confirmed", sub: "Store ne aapka order confirm kar liya hai" },
+  { key: "Packed", label: "Packed", sub: "Aapka gift carefully pack ho chuka hai" },
+  { key: "Shipped", label: "Shipped", sub: "Order courier / dispatch ho gaya hai" },
+  { key: "Out for Delivery", label: "Out for Delivery", sub: "Aaj delivery ke liye nikal chuka hai" },
+  { key: "Delivered", label: "Delivered", sub: "Order successfully deliver ho gaya hai" }
+];
+
 const defaultSettings = {
   storeName: "Enki Gift Gallery",
   tagline: "Gifts • Love • Memories",
@@ -261,12 +405,16 @@ const defaultSettings = {
 
 let storeSettings = Object.assign({}, defaultSettings);
 let products = [];
+let ordersCache = {};
 let cart = [];
+let myOrders = [];
 let activeCategory = "All";
 let editingPhotoData = "";
 let unsubscribeOrders = null;
+let unsubscribeTrack = null;
 
 try { cart = JSON.parse(localStorage.getItem("enki_cart_v2") || "[]"); } catch (e) { cart = []; }
+try { myOrders = JSON.parse(localStorage.getItem("enki_my_orders_v1") || "[]"); } catch (e) { myOrders = []; }
 document.getElementById("year").textContent = new Date().getFullYear();
 
 function esc(str) {
@@ -279,6 +427,30 @@ function safeBr(str) {
 }
 function cleanPhone(num) {
   return String(num || "").replace(/\D/g, "");
+}
+function normalizeIndianPhone(raw) {
+  let d = cleanPhone(raw);
+  if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
+  if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
+  return d;
+}
+function getBaseUrl() {
+  return window.location.origin + window.location.pathname;
+}
+function generateOrderId() {
+  const num = Math.floor(100000 + Math.random() * 900000);
+  return "ENKI-" + num;
+}
+function normalizeStatus(st) {
+  if (!st || st === "Pending") return "Order Placed";
+  return st;
+}
+function statusBadgeClass(st) {
+  const s = normalizeStatus(st);
+  if (s === "Delivered") return "badge delivered";
+  if (s === "Shipped" || s === "Out for Delivery") return "badge shipped";
+  if (s === "Cancelled") return "badge cancelled";
+  return "badge";
 }
 
 // 5-tap secret Admin trigger on store logo
@@ -295,10 +467,18 @@ document.getElementById("brandTrigger").addEventListener("click", function(e) {
   }
 });
 
-// Backup: open Admin if URL ends with #admin
-if (window.location.hash === "#admin") {
-  window.addEventListener("load", openAdmin);
+// Handle #admin and #track=ENKI-XXXXXX URLs
+function checkHashRoute() {
+  const h = window.location.hash || "";
+  if (h === "#admin") {
+    openAdmin();
+  } else if (h.startsWith("#track=")) {
+    const id = decodeURIComponent(h.slice(7)).trim().toUpperCase();
+    if (id) openTrackModal(id);
+  }
 }
+window.addEventListener("load", checkHashRoute);
+window.addEventListener("hashchange", checkHashRoute);
 
 // Apply Website Settings to UI
 function applySettings(s) {
@@ -417,6 +597,10 @@ function saveCart() {
   localStorage.setItem("enki_cart_v2", JSON.stringify(cart));
   updateCartCount();
 }
+function saveMyOrderLocal(entry) {
+  myOrders = [entry].concat(myOrders.filter(x => x.id !== entry.id)).slice(0, 10);
+  try { localStorage.setItem("enki_my_orders_v1", JSON.stringify(myOrders)); } catch (e) {}
+}
 function updateCartCount() {
   const count = cart.reduce((sum, item) => sum + item.qty, 0);
   document.getElementById("cartCount").textContent = count;
@@ -467,15 +651,30 @@ function closeCart() {
   document.getElementById("cartModal").classList.remove("show");
 }
 
-// Checkout: Save order to Firestore + Open WhatsApp
+// Checkout: Save full order + create live tracking doc + show live tracker & WhatsApp button
 async function checkout() {
   const errEl = document.getElementById("cartError");
   errEl.textContent = "";
   if (!cart.length) { errEl.textContent = "Pehle koi product cart mein add karein."; return; }
 
   const name = document.getElementById("customerName").value.trim();
-  const address = document.getElementById("customerAddress").value.trim();
-  if (!name || !address) { errEl.textContent = "Kripya apna naam aur delivery address daalein."; return; }
+  const phone = normalizeIndianPhone(document.getElementById("customerPhone").value);
+  const altPhoneRaw = document.getElementById("customerAltPhone").value.trim();
+  const altPhone = altPhoneRaw ? normalizeIndianPhone(altPhoneRaw) : "";
+  const house = document.getElementById("addrHouse").value.trim();
+  const landmark = document.getElementById("addrLandmark").value.trim();
+  const city = document.getElementById("addrCity").value.trim();
+  const pincode = cleanPhone(document.getElementById("addrPincode").value);
+  const state = document.getElementById("addrState").value.trim();
+  const note = document.getElementById("orderNote").value.trim();
+
+  if (!name) { errEl.textContent = "Kripya apna poora naam daalein."; return; }
+  if (!/^[6-9]\d{9}$/.test(phone)) { errEl.textContent = "Kripya sahi 10-digit mobile number daalein."; return; }
+  if (altPhoneRaw && !/^[6-9]\d{9}$/.test(altPhone)) { errEl.textContent = "Alternate phone sahi 10-digit number daalein ya khaali chhodein."; return; }
+  if (!house) { errEl.textContent = "Kripya House/Flat No., Street aur Area daalein."; return; }
+  if (!city) { errEl.textContent = "Kripya City / Town / Village ka naam daalein."; return; }
+  if (!/^\d{6}$/.test(pincode)) { errEl.textContent = "Kripya sahi 6-digit PIN Code daalein."; return; }
+  if (!state) { errEl.textContent = "Kripya apna State select karein."; return; }
 
   const waNum = cleanPhone(storeSettings.whatsapp);
   if (waNum.length < 10) {
@@ -486,43 +685,238 @@ async function checkout() {
   const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
   if (total <= 0) { errEl.textContent = "Invalid order total."; return; }
 
+  const fullAddress = [
+    house,
+    landmark ? ("Landmark: " + landmark) : "",
+    city + ", " + state + " - " + pincode
+  ].filter(Boolean).join(", ");
+
+  const orderId = generateOrderId();
+  const cleanItems = cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty }));
+
   const btn = document.getElementById("orderBtn");
   btn.disabled = true;
-  btn.textContent = "Saving order...";
+  btn.textContent = "Placing order...";
 
-  let orderCode = "";
+  const ts = firebase.firestore.FieldValue.serverTimestamp();
   try {
-    const ref = await db.collection("orders").add({
+    await db.collection("orders").doc(orderId).set({
+      orderId: orderId,
       customerName: name,
-      customerAddress: address,
-      items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
+      customerPhone: phone,
+      customerAltPhone: altPhone,
+      customerAddress: fullAddress,
+      addressDetails: { house, landmark, city, state, pincode },
+      orderNote: note,
+      items: cleanItems,
       total: total,
-      status: "Pending",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      status: "Order Placed",
+      statusNote: "",
+      createdAt: ts,
+      updatedAt: ts
     });
-    orderCode = ref.id.slice(0, 6).toUpperCase();
   } catch (err) {
-    console.warn("Order DB save warning:", err.message);
+    console.warn("Order save warning:", err.message);
   }
 
+  // Save public-safe tracking document (no full phone or street address exposed)
+  try {
+    await db.collection("tracking").doc(orderId).set({
+      orderId: orderId,
+      customerName: name.split(" ")[0],
+      cityState: city + ", " + state,
+      items: cleanItems,
+      total: total,
+      status: "Order Placed",
+      statusNote: "",
+      createdAt: ts,
+      updatedAt: ts
+    });
+  } catch (err) {
+    console.warn("Tracking doc save warning:", err.message);
+  }
+
+  saveMyOrderLocal({ id: orderId, total: total, itemsCount: cleanItems.length, date: new Date().toLocaleDateString("en-IN") });
+
+  const trackUrl = getBaseUrl() + "#track=" + encodeURIComponent(orderId);
   const lines = [
     "Hello " + storeSettings.storeName + "! Mujhe yeh order place karna hai:",
-    orderCode ? ("Order ID: #" + orderCode) : "",
+    "*Order ID:* #" + orderId,
     "",
-    ...cart.map((i, idx) => (idx + 1) + ". " + i.name + " (Qty: " + i.qty + ") — ₹" + (i.price * i.qty)),
+    "*Order Items:*",
+    ...cleanItems.map((i, idx) => (idx + 1) + ". " + i.name + " (Qty: " + i.qty + ") — ₹" + (i.price * i.qty)),
+    "*Total Amount:* ₹" + total,
     "",
-    "Total: ₹" + total,
+    "*Customer Details:*",
     "Name: " + name,
-    "Address: " + address
-  ].filter(Boolean).join("\n");
+    "Phone: +91 " + phone,
+    altPhone ? ("Alt Phone: +91 " + altPhone) : "",
+    "",
+    "*Delivery Address:*",
+    "House/Area: " + house,
+    landmark ? ("Landmark: " + landmark) : "",
+    "City: " + city,
+    "State: " + state,
+    "PIN Code: " + pincode,
+    note ? ("\n*Note:* " + note) : "",
+    "",
+    "*Live Order Tracking:* " + trackUrl
+  ].filter(v => v !== "").join("\n");
+
+  const waUrl = "https://wa.me/" + waNum + "?text=" + encodeURIComponent(lines);
 
   cart = [];
   saveCart();
   btn.disabled = false;
-  btn.textContent = "Order on WhatsApp";
+  btn.textContent = "Place Order & Track";
   closeCart();
 
-  window.location.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent(lines);
+  // Immediately show Live Tracking screen + WhatsApp confirmation button
+  openTrackModal(orderId, waUrl);
+}
+
+// Customer Live Order Tracking Modal
+function openTrackModal(prefillId, waUrl) {
+  document.getElementById("trackModal").classList.add("show");
+  const banner = document.getElementById("justPlacedBanner");
+
+  if (prefillId && waUrl) {
+    banner.style.display = "block";
+    banner.innerHTML =
+      '<div class="track-banner">' +
+        '<strong>✅ Order Placed! Tracking ID: #' + esc(prefillId) + '</strong>' +
+        '<p class="note" style="margin:6px 0;color:#1b4332">Neeche button par tap karke WhatsApp par order message bhej dein. Jab store aapka order confirm ya ship karega, yahan status live update hota rahega.</p>' +
+        '<a class="wa-big" href="' + esc(waUrl) + '" target="_blank" rel="noopener">📲 Send Order on WhatsApp</a>' +
+        '<button class="smbtn" onclick="copyText(\'' + esc(prefillId) + '\', this)">📋 Copy Order ID</button>' +
+      '</div>';
+  } else {
+    banner.style.display = "none";
+    banner.innerHTML = "";
+  }
+
+  renderRecentOrders();
+
+  if (prefillId) {
+    document.getElementById("trackInput").value = prefillId;
+    startTrackListener(prefillId);
+  } else if (myOrders.length) {
+    document.getElementById("trackInput").value = myOrders[0].id;
+    startTrackListener(myOrders[0].id);
+  } else {
+    document.getElementById("trackResult").innerHTML =
+      '<p class="note">Apna Order ID daal kar <b>Track</b> par tap karein (jaise <code>ENKI-123456</code>).</p>';
+  }
+}
+
+function closeTrackModal() {
+  document.getElementById("trackModal").classList.remove("show");
+  if (unsubscribeTrack) { unsubscribeTrack(); unsubscribeTrack = null; }
+}
+
+function copyText(txt, btnEl) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      if (btnEl) { const old = btnEl.textContent; btnEl.textContent = "✅ Copied!"; setTimeout(() => btnEl.textContent = old, 1800); }
+    });
+  } else {
+    prompt("Copy this Order ID:", txt);
+  }
+}
+
+function renderRecentOrders() {
+  const sec = document.getElementById("recentOrdersSection");
+  if (!myOrders.length) { sec.innerHTML = ""; return; }
+  sec.innerHTML =
+    '<div class="form-section">Your Recent Orders (Is Phone Se)</div>' +
+    myOrders.map(o =>
+      '<div class="recent-order" onclick="selectRecentOrder(\'' + esc(o.id) + '\')">' +
+        '<div><strong>#' + esc(o.id) + '</strong><div class="note">' + esc(o.date || "") + ' • ' + (o.itemsCount || 1) + ' item(s)</div></div>' +
+        '<div><strong>₹' + Number(o.total || 0) + '</strong> <span class="badge">Track →</span></div>' +
+      '</div>'
+    ).join("");
+}
+
+function selectRecentOrder(id) {
+  document.getElementById("trackInput").value = id;
+  document.getElementById("justPlacedBanner").style.display = "none";
+  startTrackListener(id);
+}
+
+function trackOrderByInput() {
+  let id = (document.getElementById("trackInput").value || "").trim().toUpperCase().replace(/^#/, "");
+  if (!id) {
+    document.getElementById("trackResult").innerHTML = '<p class="err">Kripya apna Order ID daalein.</p>';
+    return;
+  }
+  document.getElementById("trackInput").value = id;
+  startTrackListener(id);
+}
+
+function startTrackListener(orderId) {
+  const resBox = document.getElementById("trackResult");
+  if (unsubscribeTrack) { unsubscribeTrack(); unsubscribeTrack = null; }
+  resBox.innerHTML = '<p class="note">Live order status check ho raha hai...</p>';
+
+  unsubscribeTrack = db.collection("tracking").doc(orderId).onSnapshot(doc => {
+    if (!doc.exists) {
+      resBox.innerHTML =
+        '<div class="track-card"><p class="err">Order ID #' + esc(orderId) + ' nahi mila.</p>' +
+        '<p class="note">Order ID sahi check karein (jaise <b>ENKI-123456</b>). Agar abhi order kiya hai toh thoda ruk kar try karein.</p></div>';
+      return;
+    }
+
+    const d = doc.data();
+    const curStatus = normalizeStatus(d.status);
+    const updatedStr = d.updatedAt && d.updatedAt.toDate ? d.updatedAt.toDate().toLocaleString("en-IN") : "Just now";
+    const itemsHtml = (d.items || []).map(i => "• " + esc(i.name) + " × " + i.qty + " (₹" + (i.price * i.qty) + ")").join("<br>");
+
+    let timelineHtml = "";
+    if (curStatus === "Cancelled") {
+      timelineHtml =
+        '<div class="track-banner cancel">' +
+          '<strong>❌ Order Cancelled</strong>' +
+          '<p class="note" style="color:#912018;margin:4px 0 0">' + esc(d.statusNote || "Yeh order cancel kar diya gaya hai. Adhik jaankari ke liye WhatsApp par sampark karein.") + '</p>' +
+        '</div>';
+    } else {
+      const activeIdx = TRACK_STAGES.findIndex(s => s.key === curStatus);
+      const curIdx = activeIdx === -1 ? 0 : activeIdx;
+      timelineHtml = '<div class="steps">' + TRACK_STAGES.map((st, idx) => {
+        const cls = idx < curIdx ? "step done" : (idx === curIdx ? "step done current" : "step");
+        const icon = idx <= curIdx ? "✓" : (idx + 1);
+        return '<div class="' + cls + '">' +
+          '<div class="step-dot">' + icon + '</div>' +
+          '<div class="step-body"><strong>' + esc(st.label) + '</strong><span>' + esc(st.sub) + '</span></div>' +
+        '</div>';
+      }).join("") + '</div>';
+    }
+
+    const noteHtml = (d.statusNote && curStatus !== "Cancelled")
+      ? '<div class="order-detail-box"><b>📌 Store Update / Courier Info:</b><br>' + esc(d.statusNote) + '</div>'
+      : '';
+
+    resBox.innerHTML =
+      '<div class="track-card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+          '<strong>#' + esc(d.orderId || orderId) + '</strong>' +
+          '<span class="' + statusBadgeClass(curStatus) + '">' + esc(curStatus) + '</span>' +
+        '</div>' +
+        '<div class="note" style="margin-top:4px">' +
+          (d.customerName ? ('Customer: <b>' + esc(d.customerName) + '</b>') : '') +
+          (d.cityState ? (' • ' + esc(d.cityState)) : '') +
+          '<br>Last updated: ' + esc(updatedStr) +
+        '</div>' +
+        noteHtml +
+        timelineHtml +
+        '<div class="order-detail-box" style="margin-top:12px">' +
+          '<b>Order Items:</b><br>' + itemsHtml +
+          '<div style="margin-top:6px;font-weight:bold">Total: ₹' + Number(d.total || 0) + '</div>' +
+        '</div>' +
+      '</div>';
+  }, err => {
+    resBox.innerHTML =
+      '<div class="track-card"><p class="err">Tracking load nahi ho paayi: ' + esc(err.message) + '</p>' +
+      '<p class="note">Agar aap store owner hain, toh Firebase Console mein naye Firestore Rules publish karein.</p></div>';
+  });
 }
 
 // Admin Auth & Modal
@@ -743,33 +1137,76 @@ function renderAdminProducts() {
   }).join("");
 }
 
-// Live Orders Listener (Admin only)
+// Live Orders Listener (Admin only) with Full Tracking Controls
 function startOrdersListener() {
   if (unsubscribeOrders) unsubscribeOrders();
   unsubscribeOrders = db.collection("orders").orderBy("createdAt", "desc").onSnapshot(snap => {
     const box = document.getElementById("adminOrderList");
+    ordersCache = {};
     if (snap.empty) {
       box.innerHTML = '<p class="note">Abhi koi customer order nahi aaya hai.</p>';
       return;
     }
+    const allStatuses = ["Order Placed", "Confirmed", "Packed", "Shipped", "Out for Delivery", "Delivered", "Cancelled"];
+
     box.innerHTML = snap.docs.map(d => {
       const o = d.data();
+      ordersCache[d.id] = o;
+      const curStatus = normalizeStatus(o.status);
+      const displayId = o.orderId || d.id;
       const dt = o.createdAt && o.createdAt.toDate ? o.createdAt.toDate().toLocaleString("en-IN") : "Just now";
-      const itemsHtml = (o.items || []).map(i => esc(i.name) + " × " + i.qty + " (₹" + (i.price * i.qty) + ")").join("<br>");
+      const itemsHtml = (o.items || []).map(i => "• " + esc(i.name) + " × " + i.qty + " (₹" + (i.price * i.qty) + ")").join("<br>");
+      const phoneClean = cleanPhone(o.customerPhone);
+      const altClean = cleanPhone(o.customerAltPhone);
+      const ad = o.addressDetails || null;
+
+      let addrHtml = "";
+      if (ad) {
+        addrHtml =
+          "<b>House/Area:</b> " + esc(ad.house) + "<br>" +
+          (ad.landmark ? ("<b>Landmark:</b> " + esc(ad.landmark) + "<br>") : "") +
+          "<b>City/State/PIN:</b> " + esc(ad.city) + ", " + esc(ad.state) + " — <b>" + esc(ad.pincode) + "</b>";
+      } else {
+        addrHtml = "<b>Address:</b> " + esc(o.customerAddress || "-");
+      }
+
+      const trackLink = getBaseUrl() + "#track=" + encodeURIComponent(displayId);
+      const waUpdateText = "Hello " + (o.customerName || "") + "! Aapke " + storeSettings.storeName + " order #" + displayId + " ka status ab *" + curStatus + "* ho gaya hai." +
+        (o.statusNote ? ("\nNote: " + o.statusNote) : "") +
+        "\n\nLive track karein: " + trackLink;
+
+      const contactBtns = phoneClean.length >= 10
+        ? '<a class="smbtn call" href="tel:+91' + esc(phoneClean) + '">📞 Call</a>' +
+          '<a class="smbtn wa" href="https://wa.me/91' + esc(phoneClean) + '?text=' + encodeURIComponent(waUpdateText) + '" target="_blank" rel="noopener">📲 Send Status on WhatsApp</a>'
+        : "";
+
+      const statusBtns = allStatuses.map(st => {
+        const cls = st === curStatus ? "smbtn active-status" : (st === "Cancelled" ? "smbtn danger" : "smbtn");
+        return '<button class="' + cls + '" onclick="updateOrderStatus(\'' + esc(d.id) + '\',\'' + esc(st) + '\')">' + esc(st) + '</button>';
+      }).join("");
+
       return '<div class="admin-row" style="flex-direction:column;align-items:stretch">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
-          '<strong>#' + esc(d.id.slice(0, 6).toUpperCase()) + ' — ' + esc(o.customerName) + '</strong>' +
-          '<span class="badge">' + esc(o.status || "Pending") + '</span>' +
+          '<strong>#' + esc(displayId) + ' — ' + esc(o.customerName) + '</strong>' +
+          '<span class="' + statusBadgeClass(curStatus) + '">' + esc(curStatus) + '</span>' +
         '</div>' +
-        '<div class="note" style="margin:4px 0">' + esc(dt) + ' • Address: ' + esc(o.customerAddress) + '</div>' +
-        '<div style="font-size:13px;margin:6px 0">' + itemsHtml + '</div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
-          '<strong>Total: ₹' + Number(o.total || 0) + '</strong>' +
-          '<div class="admin-btns">' +
-            '<button class="smbtn" onclick="updateOrderStatus(\'' + esc(d.id) + '\',\'Confirmed\')">Confirm</button>' +
-            '<button class="smbtn" onclick="updateOrderStatus(\'' + esc(d.id) + '\',\'Delivered\')">Delivered</button>' +
-            '<button class="smbtn danger" onclick="deleteOrder(\'' + esc(d.id) + '\')">Delete</button>' +
-          '</div>' +
+        '<div class="note" style="margin-top:3px">' + esc(dt) + '</div>' +
+        '<div class="order-detail-box">' +
+          (phoneClean ? ('<b>Phone:</b> +91 ' + esc(phoneClean) + (altClean ? (' | <b>Alt:</b> +91 ' + esc(altClean)) : '') + '<br>') : '') +
+          addrHtml +
+          (o.orderNote ? ('<br><b>Customer Note:</b> ' + esc(o.orderNote)) : '') +
+        '</div>' +
+        '<div style="font-size:13px;margin:4px 0 8px">' + itemsHtml + '</div>' +
+        '<div style="font-weight:bold;margin-bottom:8px">Total: ₹' + Number(o.total || 0) + '</div>' +
+        '<div class="note" style="font-weight:bold;margin-bottom:4px">Tracking Status Control (Click to update live):</div>' +
+        '<div class="admin-btns" style="margin-bottom:8px">' + statusBtns + '</div>' +
+        '<div class="note-row">' +
+          '<input class="field" id="note_' + esc(d.id) + '" value="' + esc(o.statusNote || "") + '" placeholder="Courier / AWB ya delivery note (customer ko dikhega)">' +
+          '<button class="smbtn" onclick="saveTrackingNote(\'' + esc(d.id) + '\')">Save Note</button>' +
+        '</div>' +
+        '<div class="admin-btns" style="margin-top:10px;justify-content:space-between">' +
+          '<div class="admin-btns">' + contactBtns + '</div>' +
+          '<button class="smbtn danger" onclick="deleteOrder(\'' + esc(d.id) + '\')">Delete Order</button>' +
         '</div></div>';
     }).join("");
   }, err => {
@@ -777,12 +1214,58 @@ function startOrdersListener() {
   });
 }
 
-async function updateOrderStatus(id, status) {
-  await db.collection("orders").doc(id).update({ status });
+async function syncTrackingDoc(docId, extraFields) {
+  const o = ordersCache[docId] || {};
+  const trackId = o.orderId || docId;
+  const ad = o.addressDetails || {};
+  const cityState = (ad.city && ad.state) ? (ad.city + ", " + ad.state) : "";
+  const basePayload = {
+    orderId: trackId,
+    customerName: (o.customerName || "Customer").split(" ")[0],
+    cityState: cityState,
+    items: o.items || [],
+    total: Number(o.total || 0),
+    status: normalizeStatus(o.status),
+    statusNote: o.statusNote || "",
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+  await db.collection("tracking").doc(trackId).set(Object.assign(basePayload, extraFields || {}), { merge: true });
 }
+
+async function updateOrderStatus(id, status) {
+  try {
+    const ts = firebase.firestore.FieldValue.serverTimestamp();
+    await db.collection("orders").doc(id).update({ status: status, updatedAt: ts });
+    await syncTrackingDoc(id, { status: status, updatedAt: ts });
+  } catch (e) {
+    alert("Status update error: " + e.message);
+  }
+}
+
+async function saveTrackingNote(id) {
+  const input = document.getElementById("note_" + id);
+  if (!input) return;
+  const statusNote = input.value.trim();
+  try {
+    const ts = firebase.firestore.FieldValue.serverTimestamp();
+    await db.collection("orders").doc(id).update({ statusNote: statusNote, updatedAt: ts });
+    await syncTrackingDoc(id, { statusNote: statusNote, updatedAt: ts });
+    alert("Tracking note save ho gaya! Ab yeh customer ko live dikhega.");
+  } catch (e) {
+    alert("Note save error: " + e.message);
+  }
+}
+
 async function deleteOrder(id) {
-  if (!confirm("Is order ko delete karein?")) return;
-  await db.collection("orders").doc(id).delete();
+  if (!confirm("Is order aur iska tracking record delete karein?")) return;
+  try {
+    const o = ordersCache[id] || {};
+    const trackId = o.orderId || id;
+    await db.collection("orders").doc(id).delete();
+    await db.collection("tracking").doc(trackId).delete();
+  } catch (e) {
+    alert("Delete error: " + e.message);
+  }
 }
 
 // Save Website Settings to Cloud Firestore
